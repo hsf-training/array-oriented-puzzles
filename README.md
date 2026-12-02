@@ -12,7 +12,7 @@ to open the tutorial notebook in JupyterLite (in your web browser).
 
 ## Troubleshooting
 
-JupyterLite saves notebooks in your browser's local storage, so returning learners may still see an older cached copy of `tutorial.ipynb`. If the first cell (`piplite.install`) fails, clear your browser's site data for `hsf-training.github.io` (or open the link in a private/incognito window) to reset the notebook to the latest version.
+JupyterLite saves notebooks in your browser's local storage, so returning learners may still see an older cached copy of `tutorial.ipynb`. To reset it to the latest version, right-click `tutorial.ipynb` in the JupyterLite file browser and select **Delete** (it will be restored from the latest published version). Alternatively, you can clear your browser's site data for `hsf-training.github.io` or open the link in a private/incognito window.
 
 ## Running locally
 
