@@ -27,3 +27,28 @@ jobs:
           sed 's/^# \(In\[[0-9]*\]:\)/print("\1") #/' solutions-NO-PEEKING.py | sed 's/^import piplite.*//' | sed 's/^await piplite.install//' > solutions-NO-PEEKING-RUN.py
           cat -n solutions-NO-PEEKING-RUN.py
           python solutions-NO-PEEKING-RUN.py
+
+  test-pyodide:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - name: Determine Pyodide version from site/requirements.txt
+        id: pyodide
+        run: |
+          python -m pip install -r site/requirements.txt
+          PYODIDE_VERSION=$(python -c "from jupyterlite_pyodide_kernel.constants import PYODIDE_VERSION; print(PYODIDE_VERSION)")
+          echo "Detected Pyodide version: $PYODIDE_VERSION"
+          echo "version=$PYODIDE_VERSION" >> "$GITHUB_OUTPUT"
+      - name: Install Pyodide
+        run: npm install --no-save "pyodide@${{ steps.pyodide.outputs.version }}"
+      - name: Test notebooks in Pyodide
+        run: node .github/scripts/test-pyodide.mjs site/files
